@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alfred — personal assistant</title>
+<style>
+  body { font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; color: #1b1f1d; }
+  h1 { font-size: 28px; margin-bottom: 4px; } h2 { margin-top: 36px; font-size: 20px; }
+  .muted { color: #5c6661; }
+</style>
+</head>
+<body>
+<h1>Alfred</h1>
+<p class="muted">A private, single-user personal assistant.</p>
+
+<p>Alfred is a personal assistant that runs on its owner's own server and talks to its owner in Telegram.
+It is not a public service: it is used by one person only — the owner of the Google account that connects it.
+With the owner's permission it reads and searches their Gmail, prepares and (only after the owner confirms)
+sends emails, reads and edits their Google Sheets, reads and changes their Google Calendar events, and reads
+their Google Drive files.</p>
+
+<h2 id="privacy">Privacy policy</h2>
+<p><b>Who uses the app.</b> Only the owner of the server where Alfred runs. Nobody else can sign in or use it.</p>
+<p><b>What data is accessed.</b> When the owner signs in with Google, Alfred may access the owner's Gmail
+(read, drafts, sending), Google Sheets, Google Calendar events and Google Drive files (read-only) — only
+what is needed for tasks the owner asks for.</p>
+<p><b>Where data goes.</b> Data from Google is processed on the owner's own server to answer the owner's
+requests. To understand requests and write answers, relevant parts of it may be sent to the AI model provider
+(Anthropic) under the owner's own subscription. Data is not sold, not shared with anyone else, not used for
+advertising, and not used to train AI models by the app.</p>
+<p><b>Storage.</b> The Google sign-in token is stored on the owner's server in a file that only the app
+can read. Email, file and calendar contents are not stored by the app beyond what the owner asks it to remember.</p>
+<p><b>Changes on the owner's behalf.</b> Sending email, writing to spreadsheets and changing calendar events
+happen only after the owner confirms each action.</p>
+<p><b>Revoking access.</b> The owner can revoke Alfred's access at any time at
+<a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+<p><b>Google API Services User Data Policy.</b> Alfred's use and transfer of information received from Google
+APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API
+Services User Data Policy</a>, including the Limited Use requirements.</p>
+<p><b>Contact.</b> The support email shown on the Google sign-in screen of the app.</p>
+
+<h2 id="terms">Terms of use</h2>
+<p>Alfred is a personal tool provided as is, for its owner only, without any warranty.</p>
+
+<p class="muted">Last updated: 2026-11-12</p>
+</body>
+</html>
