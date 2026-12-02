@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Alfred &#8212; &#1074;&#1093;&#1086;&#1076; &#1074; Google</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0a0b0b; color: #e7eae8;
+         font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif; }
+  main { max-width: 440px; padding: 28px; text-align: center; }
+  .err { color: #f06a5a; }
+</style>
+</head>
+<body>
+<main><p id="msg">&#1042;&#1086;&#1079;&#1074;&#1088;&#1072;&#1097;&#1072;&#1102; &#1074; &#1085;&#1072;&#1089;&#1090;&#1088;&#1086;&#1081;&#1082;&#1091; &#1072;&#1075;&#1077;&#1085;&#1090;&#1072;&#8230;</p></main>
+<script>
+// Alfred's Google sign-in relay. Google sends the browser back here (this address is fixed in the
+// OAuth client, the agent panel's address is not). The panel put its own address into `state`:
+//   state = base64url("https://<panel>/i/<invite token>/google") + "." + random
+// We pass Google's answer on to that address \u2014 only to an agent panel, nothing is stored or sent
+// anywhere else. The code alone is useless: exchanging it needs the client secret and the PKCE
+// verifier, which never leave the server.
+(function () {
+  var ALLOWED = [/\.trycloudflare\.com$/];               // the panel's temporary address; add our domain here
+  var PATH = /^\/i\/[A-Za-z0-9_-]{32}\/google$/;
+  var q = new URLSearchParams(location.search);
+  var state = q.get("state") || "";
+  var target = null;
+  try {
+    var b64 = state.split(".")[0].replace(/-/g, "+").replace(/_/g, "/");
+    var u = new URL(atob(b64 + "===".slice((b64.length + 3) % 4)));
+    if (u.protocol === "https:" && ALLOWED.some(function (r) { return r.test(u.hostname); }) && PATH.test(u.pathname)) target = u;
+  } catch (e) { target = null; }
+  if (!target) {
+    var m = document.getElementById("msg");
+    m.className = "err";
+    m.textContent = "\u042d\u0442\u0430 \u0441\u0441\u044b\u043b\u043a\u0430 \u043d\u0435 \u0432\u0435\u0434\u0451\u0442 \u0432 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0443 \u0430\u0433\u0435\u043d\u0442\u0430. \u0412\u0435\u0440\u043d\u0438\u0442\u0435\u0441\u044c \u0432 \u043c\u0430\u0441\u0442\u0435\u0440 \u0438 \u043d\u0430\u0436\u043c\u0438\u0442\u0435 \u00ab\u0412\u043e\u0439\u0442\u0438 \u0432 Google\u00bb \u0435\u0449\u0451 \u0440\u0430\u0437.";
+    return;
+  }
+  var out = new URLSearchParams();
+  ["code", "state", "scope", "error"].forEach(function (k) { if (q.get(k)) out.set(k, q.get(k)); });
+  location.replace(target.origin + target.pathname + "?" + out.toString());
+})();
+</script>
+</body>
+</html>
